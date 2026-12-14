@@ -1,0 +1,73 @@
+seed: 67
+
+# ------ FrontierNet model ------
+df_normalizer: 10
+df_thr: 0.3
+num_classes: 11
+input_img_size: [320, 320]
+
+# ------ Frontier manager ------
+filter_bbox: [-11, 10, -16, 4, 0.4, 1.8]    # bounding box for filtering frontiers (x_min, x_max, y_min, y_max, z_min, z_max)
+filter_max_vd_z: 0.65                       # max length of viewing direction (unit vector) in z-axis
+force_all_frontier_to_xy: False             # force all frontiers to be in the xy plane
+filter_min_gain: 0.5                        # minimum gain(volumn in m^3) to be considered as a valid frontier
+visited_trans_threshold: 0.5                # threshold to consider a frontier as visited
+visited_angle_threshold: 0.4                # threshold to consider a frontier as visited
+visited_gain_reduction_factor: 2000         # factor to reduce the gain of frontiers based on robot trajectory (the higher the value, the more reduction)
+utility_gain_factor: 2.0                    # the higher the value, the more dominant the gain is in the utility function
+
+render_K: [60.0, 0.0, 64.0, 0.0, 60.0, 64.0, 0.0, 0.0, 1.0]   # camera intrinsic matrix for rendering depth from occupancy grid (stay fix)
+render_H: 128                                                 # height of the rendered depth image (stay fix)
+render_W: 128                                                 # width of the rendered depth image (stay fix)
+render_d_range: 3.5                                           # depth range for rendering (stay fix)
+render_decrease_factor: 1.0                                   # factor to reduce the gain of frontiers based on the rendered depth image (the higher the value, the more reduction)
+
+# ------ Mapping ------
+voxel_size: 0.1                             # size of each voxel in meters
+depth_range: 3.5                            # depth range for volume mapping (wavemap)
+
+# ------ Planning ------
+bounds: [-11, 10, -16, 4, 0.4, 1.8]         # bounding box for planning (x_min, x_max, y_min, y_max, z_min, z_max)
+use_free_grid: True                         # enable validatiy check with free grid
+use_occ_grid: True                          # enable validatiy check with occupied grid
+min_dist2occ: 0.2                           # minimum distance to occupied cells to consider a cell as valid
+max_dist2free: 0.075                        # maximum distance to free cells to consider a cell as valid
+max_planning_time: 1.5                      # maximum planning time (in seconds)
+
+# ------ Navigation ------
+predict_interval: 6                         # interval for predicting frontiers (in loop iterations)
+plan_interval: 15                           # interval for planning (in loop iterations)
+map_interval: 6                             # integrate buffered depth into the occupancy map every N steps
+stuck_recovery_steps: 50                    # no-translation steps before a keyframe replay (200 = robot_stuck)
+robot_stuck_steps: 50                       # < robot_stuck_radius of progress in N steps -> retire goal, replan ...
+robot_stuck_radius: 0.5
+robot_stuck_recoveries: 2                   # ... after N such recoveries give up
+
+n_images: 6                                 # frames per composite for segmentation / termination
+termination_threshold: 0.7                  # VLM presence probability to accept the target
+success_threshold: 1.0                      # stop this close to the locked-in object (m)
+seeking_weight: 1.0                         # 0 = pure exploration
+prob_sharpness: 2.0
+
+# ------ Models ------
+segmentation_source: sam3
+probabilities_source: gpt-4o
+detection_source: gpt-4o
+pointnav_weights_path: model_weights/pointnav_weights.pth
+
+# ------ Scene memory ------
+scene_memory:
+  top_k: 10                                 # SigLIP2 keyframes retrieved per query
+  keyframe_vlm: gpt-4o                      # verifies retrieved keyframes
+  frontier_vlm: gpt-4o                      # re-ranks remembered frontiers
+  post_nav_verify_vlm: gpt-4o               # confirms the object on arrival
+
+  # Settings for navigation from memory
+  goal_nav:
+    stop_radius: 0.9                        # Stop within this radius of the remembered surface point (m)
+    min_visible_fraction: 0.05              # Share of in-view cloud points matching depth
+    sam3_confidence_threshold: 0.3          # SAM3 threshold on memory views
+    max_nav_steps: 150                      # drive budget per instance
+    max_goal_switches: 3                    # further instances tried after the first
+    opportunistic_radius: 0.9               # stop early at another instance that passed the memory check (0 = off)
+    fusion_enabled: true                    # multi-view fusion of the instance cloud

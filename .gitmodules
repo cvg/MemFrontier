@@ -1,0 +1,6 @@
+[submodule "third_party/sam3"]
+	path = third_party/sam3
+	url = https://github.com/facebookresearch/sam3.git
+[submodule "third_party/goat-bench"]
+	path = third_party/goat-bench
+	url = https://github.com/xandaaaa/goat-bench.git
