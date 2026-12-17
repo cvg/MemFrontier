@@ -6,7 +6,7 @@
     <a href="https://boysun045.github.io/boysun-website/">Boyang&nbsp;Sun</a><sup>1</sup>
     ·
     <a href="https://esteb37.github.io/">Esteban&nbsp;Padilla&nbsp;Cerdio</a><sup>1</sup>
-    ·
+    <br>
     <a href="https://sunghwanhong.github.io/">Sunghwan&nbsp;Hong</a><sup>1</sup>
     ·
     <a href="https://scholar.google.com/citations?user=YYH0BjEAAAAJ">Marc&nbsp;Pollefeys</a><sup>1,2</sup>
@@ -174,10 +174,13 @@ scene_memory:
 If you find our work useful, please consider citing:
 
 ```bibtex
-@article{memfrontier2026,
-  title   = {MemFrontier: Unifying Memory and Exploration for Long-Term Robot Navigation},
-  author  = {Yap, Xander and Sun, Boyang and Padilla Cerdio, Esteban and Hong, Sunghwan and Pollefeys, Marc and Blum, Hermann and Bauer, Zuria},
-  journal = {arXiv preprint},
-  year    = {2026}
+@misc{yap2026memfrontierunifyingmemoryexploration,
+      title={MemFrontier: Unifying Memory and Exploration for Long-Term Robot Navigation}, 
+      author={Xander Yap and Boyang Sun and Esteban Padilla-Cerdio and Sunghwan Hong and Marc Pollefeys and Hermann Blum and Zuria Bauer},
+      year={2026},
+      eprint={2612.26544},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2612.26544}, 
 }
 ```
