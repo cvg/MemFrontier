@@ -17,7 +17,7 @@
   </p>
   <p align="center"><sup>1</sup>ETH Zürich &nbsp; <sup>2</sup>Microsoft &nbsp; <sup>3</sup>University of Bonn</p>
   <h3 align="center">
-    <a href="https://xanderyap.com/memfrontier/">ArXiv</a> |
+    <a href="https://arxiv.org/abs/2612.26544">ArXiv</a> |
     <a href="https://xanderyap.com/memfrontier/">Project Page</a> |
     <a href="#interactive-demo">Interactive Demo</a>
   </h3>
